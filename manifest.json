@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Фикбук — поиск по спискам",
+  "version": "0.3.9",
+  "description": "Фильтры и сортировка для понравившихся и прочитанных работ Фикбука.",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://ficbook.net/home/liked_fanfics*",
+        "https://ficbook.net/home/readedList*"
+      ],
+      "js": [
+        "lists.js",
+        "export.js",
+        "content.js"
+      ],
+      "css": [
+        "style.css"
+      ]
+    }
+  ],
+  "permissions": [
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
